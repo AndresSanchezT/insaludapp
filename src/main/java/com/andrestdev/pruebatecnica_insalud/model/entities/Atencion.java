@@ -2,7 +2,8 @@ package com.andrestdev.pruebatecnica_insalud.model.entities;
 
 import jakarta.persistence.*;
 
-import java.util.Date;
+import java.time.LocalDateTime;
+
 
 @Entity
 public class Atencion {
@@ -10,7 +11,7 @@ public class Atencion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private Date fecha;
+    private LocalDateTime fecha;
     private String motivo;
 
     @OneToOne
@@ -21,12 +22,12 @@ public class Atencion {
     @JoinColumn(name = "empleado_id")
     private Empleado empleado;
 
-    private String estado;
+    private EstadoAtencion estado;
 
     public Atencion() {
     }
 
-    public Atencion(int id, Date fecha, String motivo, Paciente paciente, Empleado empleado, String estado) {
+    public Atencion(int id, LocalDateTime fecha, String motivo, Paciente paciente, Empleado empleado, EstadoAtencion  estado) {
         this.id = id;
         this.fecha = fecha;
         this.motivo = motivo;
@@ -43,11 +44,11 @@ public class Atencion {
         this.id = id;
     }
 
-    public Date getFecha() {
+    public LocalDateTime getFecha() {
         return fecha;
     }
 
-    public void setFecha(Date fecha) {
+    public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
     }
 
@@ -75,11 +76,11 @@ public class Atencion {
         this.empleado = empleado;
     }
 
-    public String getEstado() {
+    public EstadoAtencion  getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(EstadoAtencion  estado) {
         this.estado = estado;
     }
 }
