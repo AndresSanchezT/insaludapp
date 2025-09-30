@@ -3,6 +3,16 @@
 ## 📋 Descripción
 Sistema backend para gestión de atenciones médicas con autenticación JWT y control de roles.
 
+🚀 Instalación y Ejecución
+Clonar el repositorio
+Configurar base de datos PostgreSQL
+Configurar el archivo application.properties :
+- Remplazar username del acceso a Postgresql
+- Remplazar contraseña del acceso a Postgresql
+- NOMBRE DE LA BASE DE DATOS A CREAR ->  insaludDB
+
+
+Ejecutar la aplicación:
 ## 🚀 Tecnologías
 - **Java 17** + **Spring Boot 3.2.x**
 - **Spring Security** + **JWT**
@@ -93,16 +103,17 @@ DELETE /api/persona/{1}  (obtiene la persona por id)
 GET    /api/empleado    (lista todos los empleados)
 *******************************************************************
 🛡️ Matriz de Permisos por Rol
-Endpoint	Método	ADMIN	MÉDICO	PACIENTE
-/api/atenciones	GET	✅	❌	❌
-/api/atenciones	POST	✅	✅	❌
-/api/atenciones/{id}	PUT	✅	✅	❌
-/api/atenciones/{id}	DELETE	✅	❌	❌
-/api/atenciones/mias	GET	❌	❌	✅
-/api/persona/**	CUALQUIERA	✅	❌	❌
-/api/empleado/**	CUALQUIERA	✅	❌	❌
-/api/paciente/**	CUALQUIERA	✅	❌	❌
-/api/especialidad/**	CUALQUIERA	✅	❌	❌
+Endpoint	                  Método	ADMIN	MÉDICO	PACIENTE
+/api/atenciones	            GET      ✅	    ❌	      ❌
+/api/atenciones	            POST     ✅	    ✅	      ❌
+/api/atenciones/{id}	      PUT	     ✅	    ✅	      ❌
+/api/atenciones/{id}	      DELETE	 ✅	    ❌      	❌
+/api/atenciones/mias	      GET	     ❌	    ❌      	✅
+/api/persona/**	         CUALQUIERA  ✅	    ❌	      ❌
+/api/empleado/**	       CUALQUIERA  ✅	    ❌	      ❌
+/api/paciente/**	       CUALQUIERA  ✅	    ❌	      ❌
+/api/especialidad/**	   C UALQUIERA ✅	    ❌	      ❌
 
 **************************************************************************
+
 
